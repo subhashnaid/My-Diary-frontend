@@ -10,7 +10,7 @@ export const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
 
-  const isHome = location.pathname === '/dashboard' || location.pathname === '/';
+  const isHome = location.pathname === '/dashboard';
   const isDiary = location.pathname.startsWith('/diary');
   const isCalendar = location.pathname.startsWith('/calendar');
   const isStats = location.pathname.startsWith('/stats');
@@ -60,7 +60,7 @@ export const Navbar: React.FC = () => {
       <nav className="navbar" role="navigation" aria-label="Main navigation">
         <div className="navbar-container">
           {/* Brand */}
-          <Link to="/dashboard" className="navbar-brand" style={{ textDecoration: 'none' }}>
+          <Link to={user ? '/dashboard' : '/'} className="navbar-brand" style={{ textDecoration: 'none' }}>
             <div className="brand-icon-wrapper" aria-hidden="true">
               <span className="pulse-ring-beacon" />
               <Icon name="diary" size={24} color={BRAND.primary} className="brand-icon-animated" />
@@ -117,6 +117,17 @@ export const Navbar: React.FC = () => {
                 aria-hidden="true"
               />
             </button>
+
+            {!user && (
+              <div className="navbar-guest-actions">
+                <Link to="/login" className="btn btn-ghost pressable navbar-guest-link">
+                  Sign In
+                </Link>
+                <Link to="/register" className="btn btn-primary pressable navbar-guest-cta">
+                  Get Started
+                </Link>
+              </div>
+            )}
 
             {user && (
               <>
